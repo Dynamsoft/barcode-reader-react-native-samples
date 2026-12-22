@@ -7,11 +7,12 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "postinstall": "react-native spm"
   },
   "dependencies": {
-    "dynamsoft-barcode-reader-bundle-react-native": "^11.6.5000",
-    "dynamsoft-capture-vision-react-native": "^3.6.5000",
+    "dynamsoft-barcode-reader-bundle-react-native": "^11.6.6000",
+    "dynamsoft-capture-vision-react-native": "^3.6.6000",
     "react": "19.3.0",
     "react-native": "0.88.1"
   },

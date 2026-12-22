@@ -55,17 +55,7 @@ Run the following command to generate the `android` and `ios` folders:
 npx expo prebuild
 ```
 
-4. Prepare iOS
-
-Install the necessary native frameworks from CocoaPods:
-
-```bash
-cd ios
-pod install
-cd ..
-```
-
-5. Build and run
+4. Build and run
 
 - **Android**
 

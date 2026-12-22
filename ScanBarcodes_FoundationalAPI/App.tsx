@@ -13,7 +13,7 @@ import {
   LicenseManager,
 } from 'dynamsoft-capture-vision-react-native';
 import React, {useEffect, useRef} from 'react';
-import {Alert, AppState, SafeAreaView, StyleSheet} from 'react-native';
+import {Alert, SafeAreaView, StyleSheet} from 'react-native';
 // Initialize the license.
 // The license string here is a trial license. Note that network connection is required for this license to work.
 // You can request an extension via the following link: https://www.dynamsoft.com/customer/license/trialLicense?product=dbr&utm_source=samples&package=react-native
@@ -49,47 +49,27 @@ function App(): React.JSX.Element {
                 onPress: () => {
                   cvr.startCapturing(EnumPresetTemplate.PT_READ_BARCODES)
                     .catch(e => Alert.alert('Start error', e.message));
-                }
-              }
-            ]
+                },
+              },
+            ],
           );
         }
       },
     });
 
-    // Helper to start camera + scanning
-    const startScanning = () => {
-      console.log('Starting...');
-      camera.open();
-      cvr.startCapturing(EnumPresetTemplate.PT_READ_BARCODES)
-        .catch(e => Alert.alert('Start error', e.message));
-    };
-
-    // Helper to stop camera + scanning
-    const stopScanning = () => {
-      console.log('Stopping...');
-      cvr.stopCapturing();
-      camera.close();
-    };
-
-    // Initial start when component mounts
-    startScanning();
-
-    // Listen to AppState changes
-    const sub = AppState.addEventListener('change', nextState => {
-      if (nextState === 'active') {
-        startScanning();
-      } else if (nextState.match(/inactive|background/)) {
-        stopScanning();
-      }
-    });
+    // Start camera + scanning when component mounts
+    camera.open();
+    cvr.startCapturing(EnumPresetTemplate.PT_READ_BARCODES)
+      .catch(e => Alert.alert('Start error', e.message));
 
     // Cleanup on unmount
     return () => {
-      sub.remove();
-      stopScanning();
+      cvr.stopCapturing();
+      camera.close();
       cvr.removeResultReceiver(receiver);
       camera.setCameraView(null);
+      cvr.dispose();
+      camera.dispose();
     };
   }, [cvr, camera]);
 
@@ -101,5 +81,3 @@ function App(): React.JSX.Element {
 }
 
 export default App;
-
-

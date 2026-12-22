@@ -46,14 +46,15 @@ npm install
 
 3. Prepare iOS
 
-You must install the necessary native frameworks from CocoaPods to run the application. In order to do this, the `pod install` command needs to be run as such:
+The iOS project uses Swift Package Manager instead of CocoaPods, so `pod install` is not needed. On a fresh clone, run the React Native Swift Package Manager setup once before building — it is the SwiftPM equivalent of `pod install`:
 
 ```bash
-cd ios
-pod install
+npx react-native spm
 ```
 
-Open the **workspace** file `*.xcworkspace` (not `.xcodeproj`) from the `ios` directory in Xcode. Adjust *Provisioning* and *Signing* settings.
+This generates the local Swift packages under `ios/build/` (`xcframeworks`, `generated/ios`, `generated/autolinking`) and downloads React Native's prebuilt XCFrameworks into the local cache if they are not present yet. The `postinstall` script in `package.json` runs the same command automatically after `npm install` / `yarn install`; run it manually only if install scripts were skipped (for example `npm install --ignore-scripts`) or if `ios/build/` was deleted from an existing checkout.
+
+Open `ios/ScanBarcodes_ReadyToUseComponent.xcodeproj` in Xcode if you need to adjust *Provisioning* and *Signing* settings.
 
 4. Build and run
 

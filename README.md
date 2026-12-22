@@ -25,7 +25,7 @@ This repository contains multiple samples that demonstrate how to use the [Dynam
 
 ### How to build and run a sample
 
-Each sample folder contains its own `README.md` with the prerequisites, the exact commands to install dependencies, generate native projects (Expo samples only), install CocoaPods, and build for Android and iOS. Open the folder of the sample you want to try and follow its README.
+Each sample folder contains its own `README.md` with the prerequisites, the exact commands to install dependencies, generate native projects (Expo samples only), prepare the iOS dependencies, and build for Android and iOS. Open the folder of the sample you want to try and follow its README.
 
 > [!NOTE]
 >
